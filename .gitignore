@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.venv-imagegen/
+output/
+outputs/
+*.run.json
+*.summary.json
+*.review.json
+.DS_Store

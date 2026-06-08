@@ -1,0 +1,9 @@
+Use case: precise-object-edit
+Asset type: project technical visualization
+Primary request: edit the accepted base image so the translucent coverage overlay becomes clearer, more structured, and easier to read.
+Image roles: Image 1 is the edit target and accepted base. Image 2, if provided, is a structure/layout reference only.
+Must keep: camera angle, scene layout, main objects, perspective, route/path logic, accepted color mood, and overall visual style.
+Change only: improve the specified overlay grid or boundary treatment while keeping it attached to the intended surface or path.
+Style: realistic translucent holographic material, natural in-scene integration, restrained line weight.
+Avoid: no scene redesign, no moved key objects, no separate unrelated overlays, no text, no labels, no arrows, no HUD, no unrelated people/vehicles/aircraft, no smoke, no fire.
+Output: project-ready image in the requested aspect ratio.
