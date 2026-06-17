@@ -1,8 +1,8 @@
 interface:
-  display_name: "Codeyizhan Image"
-  short_description: "Generate and edit images via the current Codeyizhan provider."
+  display_name: "Sub2API GPT Image"
+  short_description: "Generate and edit images via a sub2api-compatible GPT Image provider."
   brand_color: "#2563EB"
-  default_prompt: "Use $codeyizhan-image to generate or edit an image through my current Codeyizhan OpenAI-compatible provider."
+  default_prompt: "Use $sub2api-gpt-image to generate or edit an image through my current sub2api-compatible GPT Image provider."
 
 policy:
   allow_implicit_invocation: true

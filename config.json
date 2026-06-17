@@ -9,6 +9,7 @@
   "retries": 1,
   "retry_wait": 300,
   "request_partial_images": false,
+  "input_max_dim": 2048,
   "confirm_mode": "auto",
-  "output_dir": "outputs/codeyizhan-image"
+  "output_dir": "outputs/sub2api-gpt-image"
 }
