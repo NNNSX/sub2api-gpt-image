@@ -5,7 +5,7 @@ description: Generate and edit images through a sub2api-backed OpenAI-compatible
 
 # Sub2API GPT Image
 
-Use this skill when the user wants AI image generation or image editing through the current Codex `MyOpenAI` / sub2api-compatible GPT Image provider instead of manual image editing or an unrelated provider.
+Use this skill when the user wants AI image generation or image editing through the user's configured sub2api-compatible GPT Image relay instead of manual image editing or an unrelated provider.
 
 ## Core Rules
 
@@ -13,8 +13,10 @@ Provider and execution:
 - Do not use an unrelated image provider unless the user explicitly asks for it.
 - Do not use local/manual image editing to change image content unless the user explicitly asks for manual editing, compositing, masking, or post-processing.
 - Never print, commit, or store real API keys in project files.
-- Prefer the current Codex provider from `~/.codex/config.toml`; default provider is usually `MyOpenAI`.
-- Prefer the API key already stored in `~/.codex/auth.json` or `OPENAI_API_KEY`; do not create project `.env` key files.
+- Resolve the relay endpoint and key from the private env file `%USERPROFILE%\.qoder-cn\sub2api-gpt-image.env` (two lines: `OPENAI_BASE_URL=...` and `OPENAI_API_KEY=...`) and pass it with `--env-file`. Plain `OPENAI_BASE_URL` / `OPENAI_API_KEY` environment variables are also accepted; legacy `~/.codex/config.toml` + `auth.json` are fallbacks.
+- Do not create project `.env` key files and never store keys inside the skill directory or project files.
+- Requires Python 3.10+ with the `openai` and `pillow` packages (`pip install openai pillow`, or the wrapper's `bootstrap` command).
+- All example commands run `scripts/sub2api_gpt_image.py` from the skill base directory; use `python` (not `python3`) on Windows.
 - Use the bundled wrapper script instead of rewriting API callers.
 - Save project-bound outputs into the workspace with versioned names.
 - Treat sub2api-style relays as compatibility layers, not identical backends. Verify the active relay with `doctor`, dry-runs, logs, and one small real test before assuming full feature support.
@@ -197,8 +199,8 @@ If a subject is present but moved, resized, reshaped, rotated, visually reinterp
 ## Standard Workflow
 
 1. On first use, configure non-secret defaults before generation:
-   - Run `python3 skills/sub2api-gpt-image/scripts/sub2api_gpt_image.py configure --show` to read option meanings.
-   - Run `python3 skills/sub2api-gpt-image/scripts/sub2api_gpt_image.py configure --defaults` to save recommended defaults.
+   - Run `python scripts/sub2api_gpt_image.py configure --show` to read option meanings.
+   - Run `python scripts/sub2api_gpt_image.py configure --defaults` to save recommended defaults.
    - Recommended defaults are `quality=medium`, `size=1024x1024`, `image_model=gpt-image-2`, `responses_model=gpt-5.5`, `retries=1`, `max_wait=600`.
    - For Responses image generation/editing, keep `responses_model` and `image_model` distinct: `--model` selects the main Responses model, while `--image-model` selects the GPT Image model used by the `image_generation` tool.
    - Default workspace output directory is `outputs/sub2api-gpt-image`; generation/edit commands auto-create timestamped outputs there when `--out` is omitted.
@@ -229,13 +231,13 @@ If a subject is present but moved, resized, reshaped, rotated, visually reinterp
 5. Run diagnostics if the environment is uncertain. Read `references/usage.md` for full diagnostic commands.
 
 ```bash
-python3 skills/sub2api-gpt-image/scripts/sub2api_gpt_image.py doctor
+python scripts/sub2api_gpt_image.py doctor
 ```
 
 6. For text-to-image work on this provider, prefer Responses streaming generation:
 
 ```bash
-python3 skills/sub2api-gpt-image/scripts/sub2api_gpt_image.py responses-generate \
+python scripts/sub2api_gpt_image.py responses-generate \
   --prompt-file <prompt.md> \
   --size 1024x1024 \
   --quality medium \
@@ -245,7 +247,7 @@ python3 skills/sub2api-gpt-image/scripts/sub2api_gpt_image.py responses-generate
 7. Use the Image API path only when explicitly needing `/images/*` behavior or diagnosing Responses issues:
 
 ```bash
-python3 skills/sub2api-gpt-image/scripts/sub2api_gpt_image.py edit \
+python scripts/sub2api_gpt_image.py edit \
   --image <input.png> \
   --prompt-file <prompt.md> \
   --size 2048x1152 \
